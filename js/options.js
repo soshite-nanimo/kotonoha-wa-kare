@@ -161,7 +161,7 @@ monogatari.settings({
 monogatari.preferences ({
 
 	// 多言語ゲーム、またはデフォルトの GUI 言語の初期言語。
-	'Language': 'English',
+	'Language': '日本語',
 
 	// 0.0 から 1 までの初期音量。
 	'Volume': {
