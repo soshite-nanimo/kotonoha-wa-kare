@@ -45,12 +45,79 @@ button:hover {
 
 /* メインメニューのスタイル */
 [data-screen="main"] {
-
+    background-image: url("../assets/scenes/title-bg.jpg");
 }
 
 /* メインメニューのボタンスタイル */
 [data-screen="main"] button {
+  color: #ffffff; /* 文字色 */
+}
 
+main-menu {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end; /* ボタン群を下に寄せる */
+  align-items: flex-end; /* ボタン群を右に寄せる */
+  gap: 2.5vh;
+  padding: 0 6.8vw 7.3vh 0;
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  color: #f2efe8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* タイトルとサブタイトルはフローから外し、左側に個別配置 */
+main-menu .main-title,
+main-menu .main-subtitle {
+  position: absolute;
+  left: 9.8%;
+  width: 49%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+/* タイトル */
+main-menu .main-title {
+  top: 29%;
+  font-size: 8.1vw;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* サブタイトル */
+main-menu .main-subtitle {
+  top: 48.7%;
+  font-size: 2.6vw;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+}
+
+/* メニューボタン */
+main-menu button {
+  width: 21vw;
+  height: 8.3vh;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.8vw;
+  letter-spacing: 0.15em;
+  color: #f2efe8;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0;
+  background-color: rgba(20, 24, 22, 0.7);
+  /* ボタン内側の下寄りに細い線 */
+  background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
+  background-size: calc(100% - 16px) 1px;
+  background-position: center calc(100% - 6px);
+  background-repeat: no-repeat;
+  transition: background-color 0.2s;
+}
+
+main-menu button:hover {
+  background-color: rgba(120, 130, 130, 0.45);
 }
 
 /**

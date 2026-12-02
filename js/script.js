@@ -36,6 +36,13 @@ monogatari.configuration ('credits', {
 
 });
 
+// メニューの設定を定義
+monogatari.translation('日本語', {
+	'Start': 'はじめから',
+	'Load': 'つづきから',
+	'Settings': '設定',
+	'Help': '遊び方'
+});
 
 // ゲームの画像ギャラリーで利用可能になる画像を定義
 monogatari.assets ('gallery', {
@@ -71,7 +78,6 @@ monogatari.assets ('images', {
 monogatari.assets ('scenes', {
 
 });
-
 
 // 登場人物（キャラクター）を定義
 monogatari.characters ({
