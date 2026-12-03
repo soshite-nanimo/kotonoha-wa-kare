@@ -158,7 +158,7 @@ monogatari.settings({
 });
 
 // 初期設定（プレーファレンス）
-monogatari.preferences ({
+monogatari.preferences({
 
 	// 多言語ゲーム、またはデフォルトの GUI 言語の初期言語。
 	'Language': '日本語',
