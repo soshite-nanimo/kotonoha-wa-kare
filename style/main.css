@@ -51,9 +51,6 @@ button:hover {}
 }
 
 main-menu {
-  --title-top: 30%;
-  --title-size: 8.0vw;
-  --title-gap: 1.5vw;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -69,9 +66,21 @@ main-menu {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
+.title-overlay {
+  --title-top: 30%;
+  --title-size: 8.0vw;
+  --title-gap: 1.5vw;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  color: #f2efe8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
 /* タイトルとサブタイトルはフローから外し、左側に個別配置 */
-main-menu .main-title,
-main-menu .main-subtitle {
+.title-overlay .main-title,
+.title-overlay .main-subtitle {
   position: absolute;
   left: 10%;
   width: 50%;
@@ -83,7 +92,7 @@ main-menu .main-subtitle {
 }
 
 /* タイトル */
-main-menu .main-title {
+.title-overlay .main-title {
   top: var(--title-top);
   font-size: var(--title-size);
   font-weight: normal;
@@ -91,7 +100,7 @@ main-menu .main-title {
 }
 
 /* サブタイトル */
-main-menu .main-subtitle {
+.title-overlay .main-subtitle {
   /* タイトル下端 + 余白 */
   top: calc(var(--title-top) + var(--title-size) * 1.2 + var(--title-gap));
   font-size: 2.6vw;
@@ -100,7 +109,11 @@ main-menu .main-subtitle {
 }
 
 /* 注意書き */
-main-menu .main-message {
+.title-overlay .main-message {
+  position: absolute;
+  right: 6.8vw;
+  bottom: 2.5vh;
+  margin: 0;
   font-size: 1.5vw;
 }
 
@@ -131,23 +144,28 @@ main-menu button:hover {
 /* 縦向き（スマホ）: 高さ基準の指定を幅基準へ切り替え */
 @media (orientation: portrait) {
   main-menu {
-    --title-size: 12vw;
-    --title-gap: 2vw;
     gap: 2vh;
     padding: 0 6vw 6vh 0;
   }
 
-  main-menu .main-title,
-  main-menu .main-subtitle {
+  .title-overlay {
+    --title-size: 12vw;
+    --title-gap: 2vw;
+  }
+
+  .title-overlay .main-title,
+  .title-overlay .main-subtitle {
     left: 6vw;
     width: 76vw;
   }
 
-  main-menu .main-subtitle {
+  .title-overlay .main-subtitle {
     font-size: 5vw;
   }
 
-  main-menu .main-message {
+  .title-overlay .main-message {
+    right: 6vw;
+    bottom: 2vh;
     font-size: 3vw;
   }
 
@@ -194,7 +212,7 @@ main-menu button:hover {
 
 /**
  * ===========================
- * 章の選択のスタイル
+ * 「章を選択」のスタイル
  * ===========================
 **/
 chapter-screen .chapter-list {

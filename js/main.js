@@ -51,21 +51,6 @@ class ChapterScreen extends Monogatari.ScreenComponent {
         ).join('');
 
         return `
-            <div class="chapter-list">
-                <h2 data-string="Chapters">Chapters</h2>
-                ${buttons}
-                <button data-action="back">戻る</button>
-            </div>
-        `;
-    }
-
-    render() {
-        const buttons = CHAPTERS.map(
-            ({ label, name }) =>
-                `<button data-action="jump-to-chapter" data-chapter="${label}">${name}</button>`,
-        ).join('');
-
-        return `
             ${BACK_BUTTON}
             <div class="chapter-list">
                 <h2 data-string="Chapters">Chapters</h2>
