@@ -109,11 +109,7 @@ main-menu {
 }
 
 /* 注意書き */
-.title-overlay .main-message {
-  position: absolute;
-  right: 6.8vw;
-  bottom: 2.5vh;
-  margin: 0;
+main-menu .main-message {
   font-size: 1.5vw;
 }
 
@@ -155,17 +151,15 @@ main-menu button:hover {
 
   .title-overlay .main-title,
   .title-overlay .main-subtitle {
-    left: 6vw;
-    width: 76vw;
+    left: 0;
+    width: 100%;
   }
 
   .title-overlay .main-subtitle {
     font-size: 5vw;
   }
 
-  .title-overlay .main-message {
-    right: 6vw;
-    bottom: 2vh;
+  main-menu .main-message {
     font-size: 3vw;
   }
 
@@ -173,6 +167,28 @@ main-menu button:hover {
     width: 38vw;
     height: 7vh;
     font-size: 4.6vw;
+  }
+}
+
+/* 縦向き（タブレット / iPad 等） */
+@media (orientation: portrait) and (min-width: 600px) {
+  .title-overlay {
+    --title-top: 22%;
+    --title-size: 9vw;
+    --title-gap: 1.5vw;
+  }
+
+  .title-overlay .main-subtitle {
+    font-size: 3.6vw;
+  }
+
+  main-menu .main-message {
+    font-size: 2.3vw;
+  }
+
+  main-menu button {
+    width: 32vw;
+    font-size: 3.6vw;
   }
 }
 

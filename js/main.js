@@ -78,6 +78,14 @@ $_ready(() => {
             data: { action: 'open-screen', open: 'chapter' },
         });
 
+        const mainMenu = document.querySelector('main-menu');
+        if (mainMenu && !mainMenu.querySelector('.main-message')) {
+            mainMenu.insertAdjacentHTML(
+                'beforeend',
+                '<p class="main-message">※音が出ます。音量は設定で調整してください。</p>',
+            );
+        }
+
         monogatari.registerListener('jump-to-chapter', {
             callback: (event) => {
                 const { chapter } = event.target.closest('[data-chapter]').dataset;
