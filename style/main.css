@@ -18,24 +18,16 @@
 **/
 
 /* 一般的なスタイル */
-body {
-
-}
+body {}
 
 /* シンプルなボタンスタイル */
-button {
-
-}
+button {}
 
 /* ホバー時のシンプルなボタンスタイル */
-button:hover {
-
-}
+button:hover {}
 
 /* メニュー画面の一般的なスタイル */
-[data-screen] {
-
-}
+[data-screen] {}
 
 /**
  * ===========================
@@ -45,12 +37,247 @@ button:hover {
 
 /* メインメニューのスタイル */
 [data-screen="main"] {
+  background-image: url("../assets/scenes/title-bg.jpg");
+}
 
+[data-screen="chapter"] {
+  background-image: url("../assets/scenes/title-bg-only.jpg");
 }
 
 /* メインメニューのボタンスタイル */
 [data-screen="main"] button {
+  /* 文字色 */
+  color: #ffffff;
+}
 
+main-menu {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  /* ボタン群を下に寄せる */
+  justify-content: flex-end;
+  /* ボタン群を右に寄せる */
+  align-items: flex-end;
+  gap: 2.5vh;
+  padding: 0 6.8vw 7.3vh 0;
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  color: #f2efe8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.title-overlay {
+  --title-top: 30%;
+  --title-size: 8.0vw;
+  --title-gap: 1.5vw;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  color: #f2efe8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* タイトルとサブタイトルはフローから外し、左側に個別配置 */
+.title-overlay .main-title,
+.title-overlay .main-subtitle {
+  position: absolute;
+  left: 10%;
+  width: 50%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+/* タイトル */
+.title-overlay .main-title {
+  top: var(--title-top);
+  font-size: var(--title-size);
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* サブタイトル */
+.title-overlay .main-subtitle {
+  /* タイトル下端 + 余白 */
+  top: calc(var(--title-top) + var(--title-size) * 1.2 + var(--title-gap));
+  font-size: 2.6vw;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+}
+
+/* 注意書き */
+main-menu .main-message {
+  font-size: 1.5vw;
+}
+
+/* メニューボタン */
+main-menu button {
+  width: 21vw;
+  height: 8.3vh;
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.8vw;
+  letter-spacing: 0.15em;
+  color: #f2efe8;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0;
+  /* ボタン内側の下寄りに細い線 */
+  background-color: rgba(20, 24, 22, 0.7);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35));
+  background-size: calc(100% - 16px) 1px;
+  background-position: center calc(100% - 6px);
+  background-repeat: no-repeat;
+  transition: background-color 0.2s;
+}
+
+main-menu button:hover {
+  background-color: rgba(120, 130, 130, 0.45);
+}
+
+/* 縦向き（スマホ）: 高さ基準の指定を幅基準へ切り替え */
+@media (orientation: portrait) {
+  main-menu {
+    gap: 2vh;
+    padding: 0 6vw 6vh 0;
+  }
+
+  .title-overlay {
+    --title-size: 12vw;
+    --title-gap: 2vw;
+  }
+
+  .title-overlay .main-title,
+  .title-overlay .main-subtitle {
+    left: 0;
+    width: 100%;
+  }
+
+  .title-overlay .main-subtitle {
+    font-size: 5vw;
+  }
+
+  main-menu .main-message {
+    font-size: 3vw;
+  }
+
+  main-menu button {
+    width: 38vw;
+    height: 7vh;
+    font-size: 4.6vw;
+  }
+}
+
+/* 縦向き（タブレット / iPad 等） */
+@media (orientation: portrait) and (min-width: 600px) {
+  .title-overlay {
+    --title-top: 22%;
+    --title-size: 9vw;
+    --title-gap: 1.5vw;
+  }
+
+  .title-overlay .main-subtitle {
+    font-size: 3.6vw;
+  }
+
+  main-menu .main-message {
+    font-size: 2.3vw;
+  }
+
+  main-menu button {
+    width: 32vw;
+    font-size: 3.6vw;
+  }
+}
+
+/**
+ * ===========================
+ * 戻るボタン（ゲーム画面以外の全メニュー共通）
+ * ===========================
+**/
+:root {
+  --back-top: 3vh;
+  --back-left: 3vw;
+  --back-size: 2.4vw;
+}
+
+[data-screen]:not([data-screen="game"]) [data-action="back"] {
+  position: absolute;
+  top: var(--back-top);
+  left: var(--back-left);
+  width: var(--back-size);
+  height: var(--back-size);
+  color: #f2efe8;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+[data-screen]:not([data-screen="game"]) [data-action="back"]:hover {
+  opacity: 0.7;
+}
+
+@media (orientation: portrait) {
+  :root {
+    --back-top: 2vh;
+    --back-left: 4vw;
+    --back-size: 6vw;
+  }
+}
+
+/**
+ * ===========================
+ * 「章を選択」のスタイル
+ * ===========================
+**/
+chapter-screen .chapter-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  height: 100%;
+}
+
+chapter-screen .chapter-list h2 {
+  margin: 0 0 1rem;
+  font-weight: normal;
+  letter-spacing: 0.3em;
+  color: #fff;
+}
+
+chapter-screen .chapter-list button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(80%, 28rem);
+  height: 4.5rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 70%);
+  background: rgb(0 0 0 / 55%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* ボタン下部の細い線（画像のメニューに合わせた装飾） */
+chapter-screen .chapter-list button::after {
+  content: '';
+  position: absolute;
+  right: 1rem;
+  bottom: 0.5rem;
+  left: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 35%);
+}
+
+chapter-screen .chapter-list button:hover {
+  background: rgb(255 255 255 / 15%);
 }
 
 /**
@@ -60,24 +287,16 @@ button:hover {
 **/
 
 /* スロットのスタイル */
-[data-component="save-slot"] figure {
-
-}
+[data-component="save-slot"] figure {}
 
 /* スロットの画像スタイル */
-[data-component="save-slot"] img {
-
-}
+[data-component="save-slot"] img {}
 
 /* スロットのタイトルスタイル */
-[data-component="save-slot"] figcaption {
-
-}
+[data-component="save-slot"] figcaption {}
 
 /* スロットの削除ボタンスタイル */
-[data-component="save-slot"] button {
-
-}
+[data-component="save-slot"] button {}
 
 /**
  * ===========================
@@ -86,39 +305,25 @@ button:hover {
 **/
 
 /* 選択肢ボタンのスタイル */
-[data-component="choice-container"] button {
-
-}
+[data-component="choice-container"] button {}
 
 /* ホバー時の選択肢ボタンスタイル */
-[data-component="choice-container"] button:hover {
-
-}
+[data-component="choice-container"] button:hover {}
 
 /* テキストボックスのスタイル */
-[data-component="text-box"] {
-
-}
+[data-component="text-box"] {}
 
 /* キャラクター名のスタイル */
-[data-ui="who"] {
-
-}
+[data-ui="who"] {}
 
 /* 中央揃えテキストのスタイル */
-[data-component="centered-dialog"] {
-
-}
+[data-component="centered-dialog"] {}
 
 /* キャラクター画像のスタイル */
-[data-screen="game"] [data-character] {
-
-}
+[data-screen="game"] [data-character] {}
 
 /* その他の画像のスタイル */
-[data-screen="game"] [data-image] {
-
-}
+[data-screen="game"] [data-image] {}
 
 /**
  * ===========================
@@ -129,24 +334,16 @@ button:hover {
 /* これらのスタイルはクイックメニューのモバイル版に適用されます */
 
 /* クイックメニューのスタイル */
-[data-component="quick-menu"] {
-
-}
+[data-component="quick-menu"] {}
 
 /* クイックメニューボタンのスタイル */
-[data-component="quick-menu"] span {
-
-}
+[data-component="quick-menu"] span {}
 
 /* ホバー時のクイックメニューボタンのスタイル */
-[data-component="quick-menu"] span:hover {
-
-}
+[data-component="quick-menu"] span:hover {}
 
 /* クイックメニューボタンのアイコンスタイル */
-[data-component="quick-menu"] > span > .fa {
-
-}
+[data-component="quick-menu"]>span>.fa {}
 
 /**
  * ===========================
@@ -155,85 +352,51 @@ button:hover {
 **/
 
 /* これらに色を設定するには background プロパティを使用してください */
-input[type=range]:focus::-webkit-slider-runnable-track {
+input[type=range]:focus::-webkit-slider-runnable-track {}
 
-}
+input[type=range]::-webkit-slider-runnable-track {}
 
-input[type=range]::-webkit-slider-runnable-track {
+input[type=range]:focus::-ms-fill-upper {}
 
-}
+input[type=range]:focus::-ms-fill-lower {}
 
-input[type=range]:focus::-ms-fill-upper {
+input[type=range]::-moz-range-track {}
 
-}
+input[type=range]::-ms-fill-lower {}
 
-input[type=range]:focus::-ms-fill-lower {
-
-}
-
-input[type=range]::-moz-range-track {
-
-}
-
-input[type=range]::-ms-fill-lower {
-
-}
-
-input[type=range]::-ms-fill-upper {
-
-}
+input[type=range]::-ms-fill-upper {}
 
 /** 中規模画面、ファブレット (601px) **/
 @media screen and (min-width: 37.56255em) {
-    /* クイックメニューのデスクトップ版用スタイル */
+  /* クイックメニューのデスクトップ版用スタイル */
 
-    /* クイックメニューのスタイル */
-	[data-component="quick-menu"] {
+  /* クイックメニューのスタイル */
+  [data-component="quick-menu"] {}
 
-    }
+  /* クイックメニューボタンのスタイル */
+  [data-component="quick-menu"] span {}
 
-    /* クイックメニューボタンのスタイル */
-	[data-component="quick-menu"] span {
-
-    }
-
-    /* ホバー時のクイックメニューボタンのスタイル */
-	[data-component="quick-menu"] span:hover {
-
-    }
+  /* ホバー時のクイックメニューボタンのスタイル */
+  [data-component="quick-menu"] span:hover {}
 }
 
 /** 中規模デバイス、タブレット (992px) **/
-@media screen and (min-width: 62em) {
-
-}
+@media screen and (min-width: 62em) {}
 
 /** HD画面、大規模デバイス、ワイド画面、デスクトップ (1200px) **/
-@media screen and (min-width: 75em) {
-
-}
+@media screen and (min-width: 75em) {}
 
 /** フルHD画面、大規模デバイス、ワイド画面、大型デスクトップ (1920px) **/
-@media screen and (min-width: 120em) {
-
-}
+@media screen and (min-width: 120em) {}
 
 /** レティナ画面、大規模デバイス、ワイド画面 (2560px) **/
-@media screen and (min-width: 160em) {
-
-}
+@media screen and (min-width: 160em) {}
 
 /** 4K画面、大規模デバイス、ワイド画面 (3840px) **/
-@media screen and (min-width: 240em) {
-
-}
+@media screen and (min-width: 240em) {}
 
 /** 5K画面、大規模デバイス、ワイド画面 (5000px) **/
-@media screen and (min-width: 312.5em) {
-
-}
+@media screen and (min-width: 312.5em) {}
 
 /** 8K画面、大規模デバイス、ワイド画面 (8000px) **/
-@media screen and (min-width: 500em) {
-
-}
+@media screen and (min-width: 500em) {}

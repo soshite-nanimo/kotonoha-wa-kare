@@ -1,7 +1,7 @@
 /* global monogatari */
 
 // ゲーム内で使用されるメッセージを定義
-monogatari.action ('message').messages ({
+monogatari.action('message').messages({
 	'Help': {
 		title: 'Help',
 		subtitle: 'Some useful Links',
@@ -13,7 +13,7 @@ monogatari.action ('message').messages ({
 });
 
 // ゲーム内で使用される通知を定義
-monogatari.action ('notification').notifications ({
+monogatari.action('notification').notifications({
 	'Welcome': {
 		title: 'Welcome',
 		body: 'This is the Monogatari VN Engine',
@@ -22,125 +22,91 @@ monogatari.action ('notification').notifications ({
 });
 
 // ゲーム内で使用される Particles JS の設定を定義
-monogatari.action ('particles').particles ({
+monogatari.action('particles').particles({
 
 });
 
 // ゲーム内で使用されるキャンバスオブジェクトを定義
-monogatari.action ('canvas').objects ({
+monogatari.action('canvas').objects({
 
 });
 
 // この素晴らしいゲームの制作に関わった人々のクレジット
-monogatari.configuration ('credits', {
+monogatari.configuration('credits', {
 
 });
 
+// メニューの設定を定義
+monogatari.translation('日本語', {
+	'Start': 'はじめから',
+	'Load': 'つづきから',
+	'Settings': '設定',
+	'Help': '遊び方'
+});
 
 // ゲームの画像ギャラリーで利用可能になる画像を定義
-monogatari.assets ('gallery', {
+monogatari.assets('gallery', {
 
 });
 
 // ゲーム内で使用される BGM（音楽）を定義
-monogatari.assets ('music', {
-
+monogatari.assets('music', {
+	'theme': 'behind_the_smoke.m4a',
 });
 
 // ゲーム内で使用されるボイスファイルを定義
-monogatari.assets ('voices', {
+monogatari.assets('voices', {
 
 });
 
 // ゲーム内で使用される効果音を定義
-monogatari.assets ('sounds', {
+monogatari.assets('sounds', {
 
 });
 
 // ゲーム内で使用される動画を定義
-monogatari.assets ('videos', {
+monogatari.assets('videos', {
 
 });
 
 // ゲーム内で使用される画像を定義
-monogatari.assets ('images', {
+monogatari.assets('images', {
 
 });
 
 // 各シーンの背景画像を定義
-monogatari.assets ('scenes', {
-
+monogatari.assets('scenes', {
+	'scene1': '01-josepmonter-station-3606107_640.jpg',
+	'scene2': '02-yeojin-yun-QFkU2IM7vGo-unsplash.jpg',
 });
 
-
 // 登場人物（キャラクター）を定義
-monogatari.characters ({
+monogatari.characters({
 	'y': {
 		name: 'Yui',
-		color: '#5bcaff'
+		color: 'rgb(91, 202, 255)'
 	}
 });
 
 // スタート
-monogatari.script ({
+monogatari.script({
 	'Start': [
-		'show scene #f7f6f6 with fadeIn',
-		'show notification Welcome',
-		{
-			'Input': {
-				'Text': 'What is your name?',
-				'Validation': function (input) {
-					return input.trim ().length > 0;
-				},
-				'Save': function (input) {
-					this.storage ({
-						player: {
-							name: input
-						}
-					});
-					return true;
-				},
-				'Revert': function () {
-					this.storage ({
-						player: {
-							name: ''
-						}
-					});
-				},
-				'Warning': 'You must enter a name!'
-			}
-		},
-		'y Hi {{player.name}} Welcome to Monogatari!',
-		{
-			'Choice': {
-				'Dialog': 'y Have you already read some documentation?',
-				'Yes': {
-					'Text': 'Yes',
-					'Do': 'jump Yes'
-				},
-				'No': {
-					'Text': 'No',
-					'Do': 'jump No'
-				}
-			}
-		}
+		'jump Chapter1',
 	],
 
-	'Yes': [
-		'y Thats awesome!',
-		'y Then you are ready to go ahead and create an amazing Game!',
-		'y I can’t wait to see what story you’ll tell!',
-		'end'
+	'Chapter1End': [
+		'jump Chapter2',
 	],
-
-	'No': [
-
-		'y You can do it now.',
-
-		'show message Help',
-
-		'y Go ahead and create an amazing Game!',
-		'y I can’t wait to see what story you’ll tell!',
-		'end'
-	]
+	'Chapter2End': [
+		'jump Chapter3',
+	],
+	'Chapter3End': [
+		'jump Chapter4',
+	],
+	'Chapter4End': [
+		'jump Chapter5',
+	],
+	'Chapter5End': [
+		'end',
+	],
 });
